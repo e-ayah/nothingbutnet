@@ -41,17 +41,11 @@ uid = uuid.uuid4().hex[:8]
 email = f"smoke-{uid}@test.local"
 
 def signup():
+    # The same flat body the app sends (username is an optional field since #121).
     r = requests.post(
         f"{API}/auth/signup",
-        json={"body": {"email": email, "password": "smoke-test-1", "name": "Smoke"},
-              "username": f"smoke{uid}"},
+        json={"email": email, "password": "smoke-test-1", "name": "Smoke", "username": f"smoke{uid}"},
         timeout=60)
-    if r.status_code == 422:
-        print("WARN: new signup shape rejected, retrying old flat shape (server may be outdated)")
-        r = requests.post(
-            f"{API}/auth/signup",
-            json={"email": email, "password": "smoke-test-1", "name": "Smoke"},
-            timeout=60)
     return ok(r)["token"]
 
 tok = step("signup", signup)
