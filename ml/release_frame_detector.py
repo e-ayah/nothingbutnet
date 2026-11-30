@@ -7,6 +7,9 @@ EXTENSION_ANGLE = 160
 RULE = 'first_extension'
 
 # Finals#04: refuse to guess on footage we can't trust.
+# Set to False to turn these checks off (e.g. if they reject a good demo clip); the
+# release rule itself still runs.
+REJECT_UNTRUSTED_FOOTAGE = True
 MAX_GAP_NEAR_RELEASE = 5   # frames with no pose allowed within ±RELEASE_WINDOW of the release
 RELEASE_WINDOW = 8
 SPLICE_JUMP = 2.5          # body center moves more than this many torso lengths per frame (and stays)
@@ -180,13 +183,13 @@ def find_release_frame(frames, angles, side):
     trusted: the tracked body jumps/changes (cut or another person), or the
     pose is missing for more than MAX_GAP_NEAR_RELEASE frames around the release.
     '''
-    if looks_rotated(frames):
+    if REJECT_UNTRUSTED_FOOTAGE and looks_rotated(frames):
         return (None, REASON_ROTATED)
-    if looks_spliced(frames):
+    if REJECT_UNTRUSTED_FOOTAGE and looks_spliced(frames):
         return (None, REASON_SPLICED)
     found, reason = _raw_release_frame(frames, angles, side)
     if found is None:
         return (None, reason)
-    if missing_near(frames, found) > MAX_GAP_NEAR_RELEASE:
+    if REJECT_UNTRUSTED_FOOTAGE and missing_near(frames, found) > MAX_GAP_NEAR_RELEASE:
         return (None, REASON_POSE_LOST)
     return (found, '')
