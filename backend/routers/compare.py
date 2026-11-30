@@ -35,11 +35,11 @@ def load(db, session_id, user):
         "session_id": str(s.id),
         "created_at": s.created_at.isoformat(),
         "video_url": s.video_url,
-        "annotated_video_url": r.annotated_video_url,
+        "annotated_video_url": s.annotated_video_url,
         "angles": {
             k: getattr(r, k) for k in KEYS
         },
-        "score": r.overall_score
+        "score": s.overall_score
     }
 
 
