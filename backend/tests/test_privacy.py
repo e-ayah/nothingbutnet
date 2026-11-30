@@ -130,3 +130,15 @@ def test_invalid_user_id_in_token_is_rejected(client):
     )
 
     assert response.status_code == 401
+
+
+@pytest.mark.parametrize("origin, allowed", [
+    ("https://nothingbutnet-op.vercel.app", True),   # the live web app must keep working
+    ("http://localhost:8081", True),
+    ("https://evil.example.com", False),
+])
+def test_cors_allows_only_approved_websites(client, origin, allowed):
+    response = client.options("/health", headers={
+        "Origin": origin, "Access-Control-Request-Method": "GET",
+    })
+    assert (response.headers.get("access-control-allow-origin") == origin) is allowed
