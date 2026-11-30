@@ -21,12 +21,14 @@ from routers import (
 
 app = FastAPI(title="NothingButNet API")
 
-# Only allow approved websites and local development addresses.
+# Only allow approved websites: the live web app (Vercel) and local development.
+# Override on Render with ALLOWED_ORIGINS (comma-separated) if the web address changes.
+# The iPhone app (Expo Go) isn't affected - CORS only applies to browsers.
 origins = [
     origin.strip()
     for origin in os.getenv(
         "ALLOWED_ORIGINS",
-        "http://localhost:8081,http://localhost:19006"
+        "https://nothingbutnet-op.vercel.app,http://localhost:8081,http://localhost:19006"
     ).split(",")
     if origin.strip()
 ]
