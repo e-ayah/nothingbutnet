@@ -1,3 +1,6 @@
+
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -18,9 +21,21 @@ from routers import (
 
 app = FastAPI(title="NothingButNet API")
 
+# Only allow approved websites: the live web app (Vercel) and local development.
+# Override on Render with ALLOWED_ORIGINS (comma-separated) if the web address changes.
+# The iPhone app (Expo Go) isn't affected - CORS only applies to browsers.
+origins = [
+    origin.strip()
+    for origin in os.getenv(
+        "ALLOWED_ORIGINS",
+        "https://nothingbutnet-op.vercel.app,http://localhost:8081,http://localhost:19006"
+    ).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
