@@ -57,3 +57,16 @@ Do the current angle ranges match the measurements of made shots from the data:
 Future Steps/Notes:
 
     These tests were all run on the 18 row dataset, without the players that are shooting identified. For accurate results, we would need a full dataset and a way to identify the players. This way, the LeaveOneGroupOut test would work properly and the majority baseline comparison would be fixed.
+## Rerun on the full dataset (PM review, 11/30)
+
+The numbers above come from an early 21-row dataset. Rerunning this same notebook, unchanged, on the full `data/features.csv` from Finals #09 (89 shots, 53% made, 11 names in the `player` column) gives, leaving one name out at a time:
+
+| Model | Mean accuracy ± std |
+|---|---|
+| Majority baseline | 40% ± 8% |
+| Logistic regression | 54% ± 25% |
+| Decision tree (depth 3) | 63% ± 26% |
+| k-nearest neighbors (k = 7) | 50% ± 21% |
+| Random forest (200 trees) | 61% ± 17% |
+
+**Use these, not the 72% above, in the slides.** Form angles alone only modestly beat guessing, and the large ± values mean the result swings a lot depending on which player is held out. Before quoting "tested on players it hasn't seen", confirm the `player` column names the shooter, not the uploader (the issue found above).
