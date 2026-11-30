@@ -95,7 +95,7 @@ export default function HomeScreen({ navigation }: any) {
   const firstName = user?.name?.split(" ")[0];
   const greeting = firstName ? `Welcome back, ${firstName}!` : "Welcome back!";
 
-  const latestScore = (latest as any)?.score;
+  const latestScore = latest?.overall_score;  // SessionSummary calls it overall_score (not score)
 
   return (
     <View className="flex-1 bg-[#FFD3AF]">
