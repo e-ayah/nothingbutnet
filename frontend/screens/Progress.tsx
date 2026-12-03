@@ -12,6 +12,7 @@ import EmptyState from '../components/EmptyState';
 
 import { RANGES } from '../constants/ranges';
 import ProgressChart from '../components/ProgressChart';
+import ChromeText from "../components/ChromeText";
 
 type ProgressData = {
   sessions: any[];
@@ -75,9 +76,9 @@ export default function ProgressScreen() {
             <Text className="text-[19px] font-bold tracking-widest text-[#E8E8EA] uppercase mb-1" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>
               NOTHINGBUTNET
             </Text>
-            <Text className="text-[24px] text-primary" style={{ fontFamily: 'Michroma_400Regular' }}>
+            <ChromeText className="text-[24px] font-display" accessibilityRole="header">
               Your progress
-            </Text>
+            </ChromeText>
           </View>
 
           <EmptyState 
@@ -99,9 +100,9 @@ export default function ProgressScreen() {
         <Text className="text-[19px] font-bold tracking-widest text-[#E8E8EA] uppercase mb-1" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>
           NOTHINGBUTNET
         </Text>
-        <Text className="text-[24px] mb-4 text-[#F5F5F7]" style={{ fontFamily: 'Michroma_400Regular' }}>
+        <ChromeText className="text-[24px] mb-4 font-display" accessibilityRole="header">
           Your progress
-        </Text>
+        </ChromeText>
 
         {progress.improvement_summary ? (
           <View className="mb-6 p-4 bg-[#142019] rounded-[12px]">

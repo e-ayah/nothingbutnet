@@ -12,6 +12,7 @@ import { friendlyError } from '../services/errorMessages';
 import * as friendsApi from '../services/friendsApi';
 import type { Friend, Requests } from '../services/friendsApi';
 import { useStore } from '../store/useStore';
+import ChromeText from "../components/ChromeText";
 
 function actionError(error: unknown): string {
   // The server's own message is the most useful here (e.g. "No user with that username");
@@ -128,7 +129,7 @@ export default function FriendsScreen() {
         <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, paddingBottom: 32 }}>
           <View className="w-full max-w-3xl self-center gap-6 rounded-card bg-transparent p-5 sm:p-8">
             <View className="gap-2">
-              <Text accessibilityRole="header" className="font-bold text-3xl text-[#F5F5F7]">Friends</Text>
+              <ChromeText accessibilityRole="header" className="font-display text-[26px]">Friends</ChromeText>
               <Text className="font-sans text-base text-[#A8A9AD]">Build your basketball circle.</Text>
             </View>
             <View className="rounded-card bg-surface backdrop-blur-xl border-t border-white/[0.08] p-4">

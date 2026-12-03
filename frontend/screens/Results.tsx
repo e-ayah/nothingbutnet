@@ -15,6 +15,7 @@ import ErrorMessage from '../components/ErrorMessage';
 import Button from '../components/Button';
 import { friendlyError } from '../services/errorMessages';
 import { useNavigation } from '@react-navigation/native';
+import ChromeText from "../components/ChromeText";
 
 export default function ResultsScreen({ route }: { route: any }) {
   const sessionId = route?.params?.sessionId || 'mock-session-id';
@@ -112,7 +113,7 @@ export default function ResultsScreen({ route }: { route: any }) {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: 'transparent' }} contentContainerStyle={{ paddingBottom: 40, alignItems: 'center' }}>
       <View className="flex-1 w-full items-center justify-start px-8 py-10">
-        <Text className="text-[42px] font-bold font-sans text-primary mt-8 mb-6 text-center">Results</Text>
+        <ChromeText className="text-[30px] font-display mt-8 mb-6 text-center" accessibilityRole="header">Results</ChromeText>
         <View className={isMobile ? "w-full px-6 justify-between items-stretch flex-col space-y-5" : "w-full px-6 justify-between items-stretch flex-row max-w-[1000px]"}>
 
           <View className={isMobile ? "w-full space-y-4" : "w-[48%] space-y-4"}>

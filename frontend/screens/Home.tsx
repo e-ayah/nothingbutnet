@@ -14,6 +14,7 @@ import GhostButton from "../components/GhostButton";
 import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 import EmptyState from "../components/EmptyState";
+import ChromeText from "../components/ChromeText";
 
 // Shared button used everywhere on this screen - chrome ghost style (the big one is primary)
 function BrownButton({
@@ -103,9 +104,9 @@ export default function HomeScreen({ navigation }: any) {
         }}
       >
         <View className="w-full max-w-[460px] items-center">
-          <Text className="font-sans font-bold text-[36px] text-primary text-center mb-8">
+          <ChromeText className="font-display text-[22px] leading-[32px] text-center mb-8" accessibilityRole="header">
             {greeting}
-          </Text>
+          </ChromeText>
 
           <BrownButton title="Analyze a shot" onPress={goUpload} big />
 

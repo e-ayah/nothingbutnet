@@ -20,6 +20,7 @@ import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 import EmptyState from "../components/EmptyState";
 import SessionCard from "../components/SessionCard";
+import ChromeText from "../components/ChromeText";
 
 
 const COLORS = {
@@ -231,7 +232,7 @@ export default function HistoryScreen() {
 
   return (
     <View style={styles.screen}>
-      <Text style={styles.pageTitle}>Your History</Text>
+      <ChromeText className="font-display text-[22px] text-center mb-[26px]" accessibilityRole="header">Your History</ChromeText>
 
       <View
         style={[

@@ -9,6 +9,7 @@ import { Screen } from '../components/Screen';
 import Button from '../components/Button';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
+import ChromeText from "../components/ChromeText";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -123,9 +124,9 @@ export default function UploadScreen({ navigation }: any) {
     const canUpload = !!video && !uploading;
 
     const title = (
-      <Text className="font-sans font-bold text-[32px] text-primary text-center">
+      <ChromeText className="font-display text-[22px] text-center" accessibilityRole="header">
         Upload Your Video
-      </Text>
+      </ChromeText>
     );
 
     const pickButtons = (

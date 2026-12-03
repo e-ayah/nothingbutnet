@@ -9,6 +9,7 @@ import LeaderboardRow from '../components/LeaderboardRow';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 import EmptyState from '../components/EmptyState';
+import ChromeText from "../components/ChromeText";
 
 type Period = 'week' | 'all';
 
@@ -84,7 +85,7 @@ export default function Leaderboard() {
 
   return (
     <View className="flex-1 bg-transparent px-4 pt-12">
-      <Text className="text-3xl font-bold text-primary">Leaderboard</Text>
+      <ChromeText className="text-[24px] font-display" accessibilityRole="header">Leaderboard</ChromeText>
       <Text className="mb-4 text-xs text-accent">Makes are self-reported</Text>
 
       <View className="mb-4 flex-row">

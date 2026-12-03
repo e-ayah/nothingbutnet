@@ -4,6 +4,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import * as api from '../services/api';
 import { useStore } from '../store/useStore';
+import ChromeText from "../components/ChromeText";
 
 // beta feedback form (from docs/beta-guide.md)
 const FEEDBACK_FORM_URL = 'https://forms.gle/d76Ve3R4DwmqWG4Q6';
@@ -58,7 +59,7 @@ export default function ProfileScreen() {
           <Text style={{ fontFamily: BOLD, fontSize: 20, color: C.lightOrange }}>{initials}</Text>
         </View>
         <Text style={{ fontFamily: BOLD, fontSize: 14, letterSpacing: 2, color: C.lightOrange, marginTop: 16 }}>PROFILE</Text>
-        <Text style={{ fontFamily: DISPLAY, fontSize: 28, lineHeight: 36, color: C.light }} numberOfLines={2}>{me?.name ?? '—'}</Text>
+        <ChromeText style={{ fontFamily: DISPLAY, fontSize: 28, lineHeight: 36 }} numberOfLines={2}>{me?.name ?? '—'}</ChromeText>
         <Text style={{ fontFamily: REG, fontSize: 16, color: C.lightOrange }}>{me?.email ?? ''}</Text>
         <Text style={{ fontFamily: REG, fontSize: 14, color: C.lightOrange, marginTop: 6 }}>
           Username: {me?.username ?? '—'}

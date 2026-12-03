@@ -23,6 +23,7 @@ import ScoreCircle from "../components/ScoreCircle";
 import AngleCard from "../components/AngleCard";
 import EmptyState from "../components/EmptyState";
 import { RANGES } from "../constants/ranges";
+import ChromeText from "../components/ChromeText";
 
 const COLORS = {
   background: "transparent",
@@ -414,16 +415,9 @@ export default function CompareScreen() {
         alignSelf: "center",
       }}
     >
-      <Text
-        style={{
-          fontSize: 28,
-          fontWeight: "700",
-          color: COLORS.text,
-          marginBottom: 8,
-        }}
-      >
+      <ChromeText className="font-display text-[20px] mb-2" accessibilityRole="header">
         Compare Your Shots
-      </Text>
+      </ChromeText>
 
       <Text
         style={{
