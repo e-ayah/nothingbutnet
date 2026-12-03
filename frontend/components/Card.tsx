@@ -13,9 +13,12 @@ interface CardProps {
   className?: string;
 }
 
+// Frosted glass: translucent surface, web backdrop blur, faint top highlight, no outline.
+const HL_CLASS = 'border-t border-white/[0.08]';
+
 export const Card: React.FC<CardProps> = ({ children, className }) => {
   return (
-    <View className={`bg-surface rounded-xl p-4 shadow-sm ${className || ''}`}>
+    <View className={`bg-surface rounded-xl p-4 backdrop-blur-xl ${HL_CLASS} ${className || ''}`}>
       {children}
     </View>
   );

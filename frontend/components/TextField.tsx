@@ -49,8 +49,8 @@ const styles = StyleSheet.create({
   label: { fontSize: 16, marginBottom: 6, color: '#A8A9AD' },
   input: {
     borderWidth: 1,
-    borderColor: '#3A3D45',
-    backgroundColor: '#1A1C21',
+    borderColor: 'rgba(255,255,255,0.12)',   // inputs keep a faint edge so they're findable
+    backgroundColor: 'rgba(255,255,255,0.05)',
     color: '#F5F5F7',
     borderRadius: 8,
     paddingHorizontal: 12,

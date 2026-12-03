@@ -31,8 +31,8 @@ const COLORS = {
   secondary: "#A8A9AD",
   green: "#5FD68A",
   orange: "#F2B05E",
-  white: "#1A1C21",
-  border: "#3A3D45",
+  white: "rgba(255,255,255,0.05)",
+  border: "transparent",  // glass cards: no outlines
 };
 
 // Ranges come from constants/ranges.ts - the same source as Results - so both screens agree.

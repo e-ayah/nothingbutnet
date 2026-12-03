@@ -122,7 +122,7 @@ export default function OnboardingScreen({ navigation, onComplete }: Props) {
             {last && (
               <View className="items-center gap-5">
                 <PlayerIllustration />
-                <View className="items-center gap-2 rounded-xl bg-[#1A1C21] px-6 py-5" style={{ maxWidth: 430 }}>
+                <View className="items-center gap-2 rounded-xl bg-surface backdrop-blur-xl border-t border-white/[0.08] px-6 py-5" style={{ maxWidth: 430 }}>
                   <Text className="text-center font-bold text-[#E8E8EA]" style={{ fontSize: desktop ? 24 : 20 }}>Form score: 78/100</Text>
                   <Text className="text-center text-primary" style={{ fontSize: desktop ? 20 : 16 }}>Great elbow and shoulder alignment!</Text>
                   <Text className="text-center text-primary" style={{ fontSize: desktop ? 20 : 16 }}>Try bending your knees more.</Text>

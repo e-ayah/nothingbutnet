@@ -31,11 +31,11 @@ export default function RecurringMistakeCard({ mistake }: Props) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#1A1C21",
+    backgroundColor: "rgba(255,255,255,0.05)",
     borderRadius: 12,
     padding: 16,
     borderWidth: 1,
-    borderColor: "#3A3D45",
+    borderColor: "transparent",
   },
   container: {
     gap: 10,
@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: 1,
-    backgroundColor: "#0E0F12",
+    backgroundColor: "rgba(255,255,255,0.07)",
     marginVertical: 4,
   },
   tipLabel: {

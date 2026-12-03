@@ -94,7 +94,7 @@ export default function Leaderboard() {
             <Pressable
               key={tab.key}
               onPress={() => setPeriod(tab.key)}
-              className={`mr-2 rounded-full px-4 py-2 ${active ? 'bg-primary' : 'bg-surface border border-accent/20'}`}
+              className={`mr-2 rounded-full px-4 py-2 ${active ? 'bg-primary' : 'bg-surface'}`}
             >
               <Text className={active ? 'text-background font-bold' : 'text-primary'}>{tab.label}</Text>
             </Pressable>

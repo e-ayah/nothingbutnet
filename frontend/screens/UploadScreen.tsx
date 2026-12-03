@@ -151,7 +151,7 @@ export default function UploadScreen({ navigation }: any) {
     ) : null;
 
     const tips = (
-      <View className="w-full bg-surface/50 rounded-2xl p-6">
+      <View className="w-full bg-surface backdrop-blur-xl border-t border-white/[0.08] rounded-2xl p-6">
         <Text className="font-sans font-bold text-xl text-primary text-center mb-4">Filming Tips</Text>
         <View className="gap-3 px-2">
           {TIPS.map((t) => (

@@ -27,9 +27,9 @@ const COLORS = {
   orange: "#2A2D33",     // button metal
   line: "#E8E8EA",       // chart line + dots
   brown: "#A8A9AD",
-  card: "#1A1C21",
-  cream: "#23262D",
-  skeleton: "#23262D",
+  card: "rgba(255,255,255,0.05)",
+  cream: "rgba(255,255,255,0.07)",
+  skeleton: "rgba(255,255,255,0.07)",
   white: "#FFFFFF",
   black: "#F5F5F7",      // main text (silver)
 };
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
   chartContainer: {
     width: "100%",
     maxWidth: 320,
-    backgroundColor: "#0E0F12",
+    backgroundColor: "rgba(255,255,255,0.07)",
     borderRadius: 8,
     padding: 8,
   },

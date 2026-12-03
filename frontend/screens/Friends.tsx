@@ -131,7 +131,7 @@ export default function FriendsScreen() {
               <Text accessibilityRole="header" className="font-bold text-3xl text-[#F5F5F7]">Friends</Text>
               <Text className="font-sans text-base text-[#A8A9AD]">Build your basketball circle.</Text>
             </View>
-            <View className="rounded-card bg-[#1A1C21] p-4">
+            <View className="rounded-card bg-surface backdrop-blur-xl border-t border-white/[0.08] p-4">
               <Text accessibilityRole="header" className="mb-4 font-bold text-xl text-[#F5F5F7]">Add a friend</Text>
               <TextField label="Exact username" value={username} onChangeText={setUsername} autoCapitalize="none" />
               <Button title="Add" onPress={add} loading={busy === 'add'} disabled={busy !== null || !username.trim()} />
@@ -143,7 +143,7 @@ export default function FriendsScreen() {
               <Text accessibilityRole="header" className="font-bold text-base text-[#A8A9AD]">Incoming requests</Text>
               {requests.incoming.length === 0 && <Text className="font-sans text-sm text-[#A8A9AD]">No incoming requests.</Text>}
               {requests.incoming.map((request) => (
-                <View key={request.request_id} className="gap-3 rounded-card bg-[#1A1C21] p-4">
+                <View key={request.request_id} className="gap-3 rounded-card bg-surface backdrop-blur-xl border-t border-white/[0.08] p-4">
                   <Person person={request.from} />
                   <View className="flex-row flex-wrap gap-2">
                     <Action label={`Accept ${request.from.name}`} text={busy === `accept-${request.request_id}` ? 'Accepting…' : 'Accept'} disabled={busy !== null} onPress={() => { void runAction(`accept-${request.request_id}`, async (current) => {
@@ -165,7 +165,7 @@ export default function FriendsScreen() {
               <Text accessibilityRole="header" className="mt-2 font-bold text-base text-[#A8A9AD]">Outgoing requests</Text>
               {requests.outgoing.length === 0 && <Text className="font-sans text-sm text-[#A8A9AD]">No outgoing requests.</Text>}
               {requests.outgoing.map((request) => (
-                <View key={request.request_id} className="flex-row items-center gap-3 rounded-card bg-[#1A1C21] p-4">
+                <View key={request.request_id} className="flex-row items-center gap-3 rounded-card bg-surface backdrop-blur-xl border-t border-white/[0.08] p-4">
                   <Person person={request.to} />
                   <Text className="font-bold text-sm text-[#A8A9AD]">Pending</Text>
                 </View>
@@ -178,7 +178,7 @@ export default function FriendsScreen() {
                   <EmptyState title="Add your first friend" message="Know someone who shoots hoops? Send them a request by username." actionLabel="Add a friend" onAction={() => scroll.current?.scrollTo({ y: 0, animated: true })} />
                 </View>
               ) : friends.map((friend) => (
-                <View key={friend.user_id} className="flex-row items-center gap-3 rounded-card bg-[#1A1C21] p-4">
+                <View key={friend.user_id} className="flex-row items-center gap-3 rounded-card bg-surface backdrop-blur-xl border-t border-white/[0.08] p-4">
                   <Person person={friend} />
                   <Action label={`Remove ${friend.name}`} text={busy === `remove-${friend.user_id}` ? 'Removing…' : 'Remove ×'} disabled={busy !== null} onPress={() => { void runAction(`remove-${friend.user_id}`, async (current) => {
                     await friendsApi.removeFriend(friend.user_id, token);

@@ -15,7 +15,7 @@ module.exports = {
         success: "#5FD68A",
         warning: "#F2B05E",
         background: "#0E0F12",  // charcoal page background
-        surface: "#1A1C21",     // cards and panels
+        surface: "rgba(255,255,255,0.05)",  // frosted-glass cards (translucent over the glows)
         white: "#ffffff",
         chrome: {
           light: "#F5F5F7",     // gradient start

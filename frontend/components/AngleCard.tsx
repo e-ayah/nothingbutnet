@@ -8,10 +8,10 @@ type AngleCardProps = {
     status: "good" | "needs_work";
 };
 
-// Chrome theme: dark card, status shown by the edge and the number's color
+// Chrome theme: frosted-glass card; status shown by the number's color
 const STATUS_BG = {
-    good: "bg-surface border border-success",
-    needs_work: "bg-surface border border-warning",
+    good: "bg-surface border-t border-white/[0.08]",
+    needs_work: "bg-surface border-t border-white/[0.08]",
 };
 const STATUS_TEXT = {
     good: "text-success",

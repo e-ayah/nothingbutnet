@@ -141,7 +141,7 @@ export default function ResultsScreen({ route }: { route: any }) {
           <View className={isMobile ? "w-full space-y-[16px]" : "w-[48%] space-y-[16px]"}>
             
             {/* Form Score*/}
-            <View className="w-full bg-[#1A1C21] p-8 rounded-[16px] flex-row items-center justify-start mb-2">
+            <View className="w-full bg-surface backdrop-blur-xl border-t border-white/[0.08] p-8 rounded-[16px] flex-row items-center justify-start mb-2">
               <ScoreCircle score={session.score ?? null} />
               <View>
                 <Text className="text-[48px] font-sans font-bold text-[#E8E8EA] ml-[24px]">Form</Text>
