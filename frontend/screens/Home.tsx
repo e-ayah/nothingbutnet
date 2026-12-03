@@ -10,11 +10,12 @@ import { friendlyError } from "../services/errorMessages";
 import { getRecurring, type RecurringMistake } from "../services/insightsApi";
 
 import RecurringMistakeCard from "../components/RecurringMistakeCard";
+import GhostButton from "../components/GhostButton";
 import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 import EmptyState from "../components/EmptyState";
 
-// Shared brown button used everywhere on this screen
+// Shared button used everywhere on this screen - chrome ghost style (the big one is primary)
 function BrownButton({
   title,
   onPress,
@@ -27,20 +28,13 @@ function BrownButton({
   className?: string;
 }) {
   return (
-    <TouchableOpacity
+    <GhostButton
+      title={title}
       onPress={onPress}
-      className={`min-h-[56px] bg-[#2A2D33] rounded-xl items-center justify-center px-4 py-3 ${
-        big ? "w-full min-h-[64px]" : ""
-      } ${className}`}
-    >
-      <Text
-        className={`font-sans font-bold text-white text-center ${
-          big ? "text-xl" : "text-lg"
-        }`}
-      >
-        {title}
-      </Text>
-    </TouchableOpacity>
+      big={big}
+      primary={big}
+      className={`${big ? "w-full" : ""} ${className}`}
+    />
   );
 }
 

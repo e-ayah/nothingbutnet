@@ -3,6 +3,7 @@ import { View, Text, ScrollView, TouchableOpacity, useWindowDimensions, Share } 
 import { useStore } from '../store/useStore'; 
 import { getSession } from '../services/api';
 import { setMade } from '../services/madeApi';
+import GhostButton from "../components/GhostButton";
 import VideoPlayer from '../components/VideoPlayer';
 import ScoreCircle from '../components/ScoreCircle';
 import AngleCard from '../components/AngleCard';
@@ -175,21 +176,10 @@ export default function ResultsScreen({ route }: { route: any }) {
 
         <View className={isMobile ? "w-full justify-center px-6 mt-10 flex-col space-y-3 items-center" : "flex-row space-x-12 mt-10 w-full justify-center max-w-[1000px] px-6"}>
           {!isMobile && (
-            <TouchableOpacity onPress={onBack} className="bg-[#2A2D33] px-10 py-3 rounded-xl mr-[25rem]">
-              <Text className="text-white text-base font-sans font-bold">Back</Text>
-            </TouchableOpacity>
+            <GhostButton title="Back" onPress={onBack} className="px-10 mr-[25rem]" />
           )}
-          <TouchableOpacity
-            onPress={onShare}
-            className={isMobile ? "bg-surface border border-[#3A3D45] py-4 rounded-2xl items-center justify-center w-full max-w-[340px]" : "bg-surface border border-[#3A3D45] px-10 py-3 rounded-xl"}
-          >
-            <Text className="text-[#E8E8EA] text-base font-sans font-bold">Share</Text>
-          </TouchableOpacity>
-          <TouchableOpacity 
-            onPress={onContinue}
-            className={isMobile ? "bg-[#2A2D33] py-4 rounded-2xl items-center justify-center w-full max-w-[340px]" : "bg-[#2A2D33] px-10 py-3 rounded-xl"}>
-            <Text className="text-white text-base font-sans font-bold">Continue</Text>
-          </TouchableOpacity>
+          <GhostButton title="Share" onPress={onShare} className={isMobile ? "w-full max-w-[340px]" : "px-10"} />
+          <GhostButton title="Continue" onPress={onContinue} primary className={isMobile ? "w-full max-w-[340px]" : "px-10"} />
         </View>
       </View>
     </ScrollView>

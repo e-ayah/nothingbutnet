@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import { Platform, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import GhostButton from '../components/GhostButton';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { useStore } from '../store/useStore';
 import { uploadVideo, analyze, getSession } from '../services/api';
@@ -129,20 +130,8 @@ export default function UploadScreen({ navigation }: any) {
 
     const pickButtons = (
       <View className="flex-row w-full gap-3">
-        <TouchableOpacity
-          onPress={pick}
-          disabled={uploading}
-          className="flex-1 min-h-[44px] bg-[#2A2D33] rounded-xl items-center justify-center px-4 py-3"
-        >
-          <Text className="font-sans font-bold text-base text-white">Choose Video</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={record}
-          disabled={uploading}
-          className="flex-1 min-h-[44px] bg-[#2A2D33] rounded-xl items-center justify-center px-4 py-3"
-        >
-          <Text className="font-sans font-bold text-base text-white">Record</Text>
-        </TouchableOpacity>
+        <GhostButton title="Choose Video" onPress={pick} disabled={uploading} className="flex-1" />
+        <GhostButton title="Record" onPress={record} disabled={uploading} className="flex-1" />
       </View>
     );
 
@@ -193,17 +182,14 @@ export default function UploadScreen({ navigation }: any) {
     ) : null;
 
     const uploadButton = (
-      <TouchableOpacity
+      <GhostButton
+        title={uploading ? 'Uploading…' : 'Upload Video'}
         onPress={upload}
         disabled={!canUpload}
-        className={`w-full min-h-[48px] bg-[#2A2D33] rounded-xl items-center justify-center px-6 py-3 ${
-          canUpload ? '' : 'opacity-50'
-        }`}
-      >
-        <Text className="font-sans font-bold text-xl text-white">
-          {uploading ? 'Uploading…' : 'Upload Video'}
-        </Text>
-      </TouchableOpacity>
+        primary
+        big
+        className="w-full"
+      />
     );
 
     // ---------- WIDE (laptop / web) ----------
@@ -224,12 +210,7 @@ export default function UploadScreen({ navigation }: any) {
 
             <View className="flex-row items-end gap-6 mt-8">
               <View className="w-[40%] items-center">
-                <TouchableOpacity
-                  onPress={goBack}
-                  className="min-h-[48px] bg-[#2A2D33] rounded-xl items-center justify-center px-10 py-3"
-                >
-                  <Text className="font-sans font-bold text-xl text-white">Back</Text>
-                </TouchableOpacity>
+                <GhostButton title="Back" onPress={goBack} className="px-10" />
               </View>
               <View className="flex-1">
                 {progressBlock}
