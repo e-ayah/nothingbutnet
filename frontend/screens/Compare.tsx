@@ -22,6 +22,7 @@ import VideoPlayer from "../components/VideoPlayer";
 import ScoreCircle from "../components/ScoreCircle";
 import AngleCard from "../components/AngleCard";
 import EmptyState from "../components/EmptyState";
+import { RANGES } from "../constants/ranges";
 
 const COLORS = {
   background: "#0E0F12",
@@ -34,10 +35,11 @@ const COLORS = {
   border: "#3A3D45",
 };
 
+// Ranges come from constants/ranges.ts - the same source as Results - so both screens agree.
 const ANGLES = [
-  { key: "elbow_angle", name: "Elbow", min: 85, max: 100 },
-  { key: "knee_angle", name: "Knee", min: 150, max: 175 },
-  { key: "shoulder_angle", name: "Shoulder", min: 45, max: 75 },
+  { key: "elbow_angle", name: "Elbow", min: RANGES.elbow_angle.min, max: RANGES.elbow_angle.max },
+  { key: "knee_angle", name: "Knee", min: RANGES.knee_angle.min, max: RANGES.knee_angle.max },
+  { key: "shoulder_angle", name: "Shoulder", min: RANGES.shoulder_angle.min, max: RANGES.shoulder_angle.max },
 ] as const;
 
 type AngleKey = (typeof ANGLES)[number]["key"];
