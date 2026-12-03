@@ -38,14 +38,14 @@ export default function VideoPlayer({ uri }: VideoPlayerProps) {
   if (Platform.OS === 'web') {
     if (!uri || !uri.startsWith('http')) {
       return (
-        <View className="w-full relative bg-black overflow-hidden items-center justify-center" style={{ aspectRatio: 16 / 9 }}>
+        <View className="w-full relative bg-background overflow-hidden items-center justify-center" style={{ aspectRatio: 16 / 9 }}>
           <Text className="text-white text-base font-semibold text-center">Couldn't load this video</Text>
         </View>
       );
     }
 
     return (
-      <View className="w-full relative bg-black overflow-hidden" style={{ aspectRatio: 16 / 9 }}>
+      <View className="w-full relative bg-background overflow-hidden" style={{ aspectRatio: 16 / 9 }}>
         <video
           src={uri}
           controls
@@ -59,7 +59,7 @@ export default function VideoPlayer({ uri }: VideoPlayerProps) {
   }
 
   return (
-    <View className="w-full relative bg-black overflow-hidden" style={{ aspectRatio: 16 / 9 }}>
+    <View className="w-full relative bg-background overflow-hidden" style={{ aspectRatio: 16 / 9 }}>
       <VideoView 
         player={player} 
         nativeControls 
@@ -67,7 +67,7 @@ export default function VideoPlayer({ uri }: VideoPlayerProps) {
       />
       
       {status !== 'ready' && (
-        <View className="absolute inset-0 flex items-center justify-center bg-black/60 p-4">
+        <View className="absolute inset-0 flex items-center justify-center bg-background/60 p-4">
           <Text className="text-white text-base font-semibold text-center">
             {status === 'loading' ? 'Loading video…' : "Couldn't load this video"}
           </Text>

@@ -15,7 +15,7 @@ interface CardProps {
 
 export const Card: React.FC<CardProps> = ({ children, className }) => {
   return (
-    <View className={`bg-white rounded-xl p-4 shadow-sm ${className || ''}`}>
+    <View className={`bg-surface rounded-xl p-4 shadow-sm ${className || ''}`}>
       {children}
     </View>
   );

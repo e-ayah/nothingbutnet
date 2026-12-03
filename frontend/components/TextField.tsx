@@ -46,16 +46,18 @@ export default function TextField({
 
 const styles = StyleSheet.create({
   container: { marginBottom: 16 },
-  label: { fontSize: 16, marginBottom: 6 },
+  label: { fontSize: 16, marginBottom: 6, color: '#A8A9AD' },
   input: {
     borderWidth: 1,
-    borderColor: '#4a4a8a',
+    borderColor: '#3A3D45',
+    backgroundColor: '#1A1C21',
+    color: '#F5F5F7',
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 16,
   },
-  inputFocused: {borderColor: '#4a4a8a'},
-  inputError: { borderColor: 'red' },
-  errorText: { color: 'red', fontSize: 12, marginTop: 4 },
+  inputFocused: {borderColor: '#E8E8EA'},
+  inputError: { borderColor: '#F87171' },
+  errorText: { color: '#F87171', fontSize: 12, marginTop: 4 },
 });

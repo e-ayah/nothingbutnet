@@ -46,7 +46,7 @@ export const Screen: React.FC<ScreenProps>= ({children, scroll = false}) => {
   }
 
   return (
-    <SafeAreaView className = "flex-1 bg-gray-100">
+    <SafeAreaView className = "flex-1 bg-background">
       {content}
     </SafeAreaView>
   );

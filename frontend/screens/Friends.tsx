@@ -28,8 +28,8 @@ function actionError(error: unknown): string {
 function Person({ person }: { person: Friend }) {
   return (
     <View className="min-w-0 flex-1">
-      <Text className="font-bold text-base text-[#62320D]">{person.name}</Text>
-      <Text className="mt-1 font-sans text-sm text-[#744821]">@{person.username}</Text>
+      <Text className="font-bold text-base text-[#F5F5F7]">{person.name}</Text>
+      <Text className="mt-1 font-sans text-sm text-[#A8A9AD]">@{person.username}</Text>
     </View>
   );
 }
@@ -37,8 +37,8 @@ function Person({ person }: { person: Friend }) {
 function Action({ label, text, disabled, onPress }: { label: string; text: string; disabled: boolean; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} disabled={disabled} onPress={onPress}
-      className={`min-h-[44px] justify-center rounded-lg border border-[#A34A00] px-3 active:opacity-70 ${disabled ? 'opacity-50' : ''}`}>
-      <Text className="font-bold text-sm text-[#A34A00]">{text}</Text>
+      className={`min-h-[44px] justify-center rounded-lg border border-[#3A3D45] px-3 active:opacity-70 ${disabled ? 'opacity-50' : ''}`}>
+      <Text className="font-bold text-sm text-[#E8E8EA]">{text}</Text>
     </Pressable>
   );
 }
@@ -126,24 +126,24 @@ export default function FriendsScreen() {
         <ErrorMessage message={loadError} onRetry={() => { setLoading(true); void load(); }} />
       ) : (
         <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, paddingBottom: 32 }}>
-          <View className="w-full max-w-3xl self-center gap-6 rounded-card bg-[#FFD3AF] p-5 sm:p-8">
+          <View className="w-full max-w-3xl self-center gap-6 rounded-card bg-[#0E0F12] p-5 sm:p-8">
             <View className="gap-2">
-              <Text accessibilityRole="header" className="font-bold text-3xl text-[#62320D]">Friends</Text>
-              <Text className="font-sans text-base text-[#744821]">Build your basketball circle.</Text>
+              <Text accessibilityRole="header" className="font-bold text-3xl text-[#F5F5F7]">Friends</Text>
+              <Text className="font-sans text-base text-[#A8A9AD]">Build your basketball circle.</Text>
             </View>
-            <View className="rounded-card bg-[#E7B282] p-4">
-              <Text accessibilityRole="header" className="mb-4 font-bold text-xl text-[#62320D]">Add a friend</Text>
+            <View className="rounded-card bg-[#1A1C21] p-4">
+              <Text accessibilityRole="header" className="mb-4 font-bold text-xl text-[#F5F5F7]">Add a friend</Text>
               <TextField label="Exact username" value={username} onChangeText={setUsername} autoCapitalize="none" />
               <Button title="Add" onPress={add} loading={busy === 'add'} disabled={busy !== null || !username.trim()} />
-              {feedback && <Text accessibilityRole={feedback.error ? 'alert' : undefined} accessibilityLiveRegion="polite" className={`mt-3 font-sans text-base ${feedback.error ? 'text-[#85210E]' : 'text-[#28522A]'}`}>{feedback.text}</Text>}
+              {feedback && <Text accessibilityRole={feedback.error ? 'alert' : undefined} accessibilityLiveRegion="polite" className={`mt-3 font-sans text-base ${feedback.error ? 'text-[#F87171]' : 'text-[#5FD68A]'}`}>{feedback.text}</Text>}
               {feedback?.text.includes('could not refresh') && <View className="mt-3"><Button title="Reload" variant="secondary" disabled={busy !== null} onPress={() => { void load(); }} /></View>}
             </View>
             <View className="gap-3">
-              <Text accessibilityRole="header" className="font-bold text-2xl text-[#62320D]">Requests</Text>
-              <Text accessibilityRole="header" className="font-bold text-base text-[#744821]">Incoming requests</Text>
-              {requests.incoming.length === 0 && <Text className="font-sans text-sm text-[#744821]">No incoming requests.</Text>}
+              <Text accessibilityRole="header" className="font-bold text-2xl text-[#F5F5F7]">Requests</Text>
+              <Text accessibilityRole="header" className="font-bold text-base text-[#A8A9AD]">Incoming requests</Text>
+              {requests.incoming.length === 0 && <Text className="font-sans text-sm text-[#A8A9AD]">No incoming requests.</Text>}
               {requests.incoming.map((request) => (
-                <View key={request.request_id} className="gap-3 rounded-card bg-[#E7B282] p-4">
+                <View key={request.request_id} className="gap-3 rounded-card bg-[#1A1C21] p-4">
                   <Person person={request.from} />
                   <View className="flex-row flex-wrap gap-2">
                     <Action label={`Accept ${request.from.name}`} text={busy === `accept-${request.request_id}` ? 'Accepting…' : 'Accept'} disabled={busy !== null} onPress={() => { void runAction(`accept-${request.request_id}`, async (current) => {
@@ -162,23 +162,23 @@ export default function FriendsScreen() {
                   </View>
                 </View>
               ))}
-              <Text accessibilityRole="header" className="mt-2 font-bold text-base text-[#744821]">Outgoing requests</Text>
-              {requests.outgoing.length === 0 && <Text className="font-sans text-sm text-[#744821]">No outgoing requests.</Text>}
+              <Text accessibilityRole="header" className="mt-2 font-bold text-base text-[#A8A9AD]">Outgoing requests</Text>
+              {requests.outgoing.length === 0 && <Text className="font-sans text-sm text-[#A8A9AD]">No outgoing requests.</Text>}
               {requests.outgoing.map((request) => (
-                <View key={request.request_id} className="flex-row items-center gap-3 rounded-card bg-[#E7B282] p-4">
+                <View key={request.request_id} className="flex-row items-center gap-3 rounded-card bg-[#1A1C21] p-4">
                   <Person person={request.to} />
-                  <Text className="font-bold text-sm text-[#744821]">Pending</Text>
+                  <Text className="font-bold text-sm text-[#A8A9AD]">Pending</Text>
                 </View>
               ))}
             </View>
             <View className="gap-3">
-              <Text accessibilityRole="header" className="font-bold text-2xl text-[#62320D]">Friends · {friends.length}</Text>
+              <Text accessibilityRole="header" className="font-bold text-2xl text-[#F5F5F7]">Friends · {friends.length}</Text>
               {friends.length === 0 ? (
                 <View className="min-h-[200px] overflow-hidden rounded-card">
                   <EmptyState title="Add your first friend" message="Know someone who shoots hoops? Send them a request by username." actionLabel="Add a friend" onAction={() => scroll.current?.scrollTo({ y: 0, animated: true })} />
                 </View>
               ) : friends.map((friend) => (
-                <View key={friend.user_id} className="flex-row items-center gap-3 rounded-card bg-[#E7B282] p-4">
+                <View key={friend.user_id} className="flex-row items-center gap-3 rounded-card bg-[#1A1C21] p-4">
                   <Person person={friend} />
                   <Action label={`Remove ${friend.name}`} text={busy === `remove-${friend.user_id}` ? 'Removing…' : 'Remove ×'} disabled={busy !== null} onPress={() => { void runAction(`remove-${friend.user_id}`, async (current) => {
                     await friendsApi.removeFriend(friend.user_id, token);

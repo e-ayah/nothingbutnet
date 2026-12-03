@@ -52,7 +52,7 @@ export default function ProgressScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 justify-center items-center bg-[#FFD3AF]">
+      <View className="flex-1 justify-center items-center bg-[#0E0F12]">
         <LoadingSpinner />
       </View>
     );
@@ -60,7 +60,7 @@ export default function ProgressScreen() {
 
   if (error) {
     return (
-      <View className="flex-1 justify-center items-center bg-[#FFD3AF] p-4">
+      <View className="flex-1 justify-center items-center bg-[#0E0F12] p-4">
         <ErrorMessage message={error} onRetry={fetchProgressData} />
       </View>
     );
@@ -68,14 +68,14 @@ export default function ProgressScreen() {
 
   if (!progress || !progress.sessions || progress.sessions.length < 2) {
     return (
-      <ScrollView className="flex-1 bg-[#FFD3AF]" contentContainerStyle={{ flexGrow: 1 }}>
+      <ScrollView className="flex-1 bg-[#0E0F12]" contentContainerStyle={{ flexGrow: 1 }}>
         <View className="w-full max-w-[480px] mx-auto px-6 flex-1 justify-between pt-16 pb-12">
 
           <View className="mb-8">
-            <Text className="text-[19px] font-bold tracking-widest text-[#A34A00] uppercase mb-1" style={{ fontFamily: 'Inter' }}>
+            <Text className="text-[19px] font-bold tracking-widest text-[#E8E8EA] uppercase mb-1" style={{ fontFamily: 'Inter' }}>
               NOTHINGBUTNET
             </Text>
-            <Text className="text-[33px] font-extrabold text-black" style={{ fontFamily: 'Inter' }}>
+            <Text className="text-[33px] font-extrabold text-primary" style={{ fontFamily: 'Inter' }}>
               Your progress
             </Text>
           </View>
@@ -94,18 +94,18 @@ export default function ProgressScreen() {
   }
 
   return (
-    <ScrollView className="flex-1 bg-[#FFD3AF] p-4">
+    <ScrollView className="flex-1 bg-[#0E0F12] p-4">
       <View className="w-full max-w-6xl mx-auto my-4">
-        <Text className="text-[19px] font-bold tracking-widest text-[#A34A00] uppercase mb-1" style={{ fontFamily: 'Inter' }}>
+        <Text className="text-[19px] font-bold tracking-widest text-[#E8E8EA] uppercase mb-1" style={{ fontFamily: 'Inter' }}>
           NOTHINGBUTNET
         </Text>
-        <Text className="text-[33px] font-bold mb-4 text-[#000000]" style={{ fontFamily: 'Inter' }}>
+        <Text className="text-[33px] font-bold mb-4 text-[#F5F5F7]" style={{ fontFamily: 'Inter' }}>
           Your progress
         </Text>
 
         {progress.improvement_summary ? (
-          <View className="mb-6 p-4 bg-[#E8F3EC] rounded-[12px]">
-            <Text className="text-[19px] font-bold text-[#1F7A4D]" style={{ fontFamily: 'Inter' }}>
+          <View className="mb-6 p-4 bg-[#142019] rounded-[12px]">
+            <Text className="text-[19px] font-bold text-[#5FD68A]" style={{ fontFamily: 'Inter' }}>
               {progress.improvement_summary}
             </Text>
           </View>
@@ -113,7 +113,7 @@ export default function ProgressScreen() {
 
         <View className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
           {(Object.keys(RANGES) as (keyof typeof RANGES)[]).map((key) => (
-            <Card key={key} className="bg-white p-5 rounded-[20px]">
+            <Card key={key} className="bg-surface p-5 rounded-[20px]">
               <ProgressChart 
                 label={RANGES[key].label} 
                 values={progress.trends[key] || []}

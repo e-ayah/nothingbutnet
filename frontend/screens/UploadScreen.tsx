@@ -122,7 +122,7 @@ export default function UploadScreen({ navigation }: any) {
     const canUpload = !!video && !uploading;
 
     const title = (
-      <Text className="font-sans font-bold text-[32px] text-black text-center">
+      <Text className="font-sans font-bold text-[32px] text-primary text-center">
         Upload Your Video
       </Text>
     );
@@ -132,14 +132,14 @@ export default function UploadScreen({ navigation }: any) {
         <TouchableOpacity
           onPress={pick}
           disabled={uploading}
-          className="flex-1 min-h-[44px] bg-[#A34A00] rounded-xl items-center justify-center px-4 py-3"
+          className="flex-1 min-h-[44px] bg-[#2A2D33] rounded-xl items-center justify-center px-4 py-3"
         >
           <Text className="font-sans font-bold text-base text-white">Choose Video</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={record}
           disabled={uploading}
-          className="flex-1 min-h-[44px] bg-[#A34A00] rounded-xl items-center justify-center px-4 py-3"
+          className="flex-1 min-h-[44px] bg-[#2A2D33] rounded-xl items-center justify-center px-4 py-3"
         >
           <Text className="font-sans font-bold text-base text-white">Record</Text>
         </TouchableOpacity>
@@ -147,15 +147,15 @@ export default function UploadScreen({ navigation }: any) {
     );
 
     const errorText = error ? (
-      <Text className="font-sans text-base text-red-600">{error}</Text>
+      <Text className="font-sans text-base text-red-400">{error}</Text>
     ) : null;
 
     const tips = (
-      <View className="w-full bg-white/50 rounded-2xl p-6">
-        <Text className="font-sans font-bold text-xl text-black text-center mb-4">Filming Tips</Text>
+      <View className="w-full bg-surface/50 rounded-2xl p-6">
+        <Text className="font-sans font-bold text-xl text-primary text-center mb-4">Filming Tips</Text>
         <View className="gap-3 px-2">
           {TIPS.map((t) => (
-            <Text key={t} className="font-sans text-base text-black">{`•  ${t}`}</Text>
+            <Text key={t} className="font-sans text-base text-primary">{`•  ${t}`}</Text>
           ))}
         </View>
       </View>
@@ -163,7 +163,7 @@ export default function UploadScreen({ navigation }: any) {
 
     const preview = (
       <View
-        className={`w-full bg-[#A34A00]/25 rounded-2xl items-center justify-center overflow-hidden ${
+        className={`w-full bg-[#2A2D33]/25 rounded-2xl items-center justify-center overflow-hidden ${
           isWide ? 'min-h-[320px]' : 'min-h-[160px]'
         }`}
       >
@@ -171,8 +171,8 @@ export default function UploadScreen({ navigation }: any) {
           <VideoView player={player} style={{ width: '100%', height: isWide ? 320 : 220 }} />
         ) : (
           <View className="p-6 items-center">
-            <Text className="font-sans font-bold text-xl text-[#3F3F3F] text-center mb-3">Video Preview</Text>
-            <Text className="font-sans text-base text-[#3F3F3F] text-center">
+            <Text className="font-sans font-bold text-xl text-[#A8A9AD] text-center mb-3">Video Preview</Text>
+            <Text className="font-sans text-base text-[#A8A9AD] text-center">
               Once uploaded, a preview of your video will appear here.
             </Text>
           </View>
@@ -182,10 +182,10 @@ export default function UploadScreen({ navigation }: any) {
 
     const progressBlock = uploading ? (
       <View className="w-full mb-2">
-        <Text className="font-sans text-sm text-[#3F3F3F] mb-1">{`Uploading… ${progress}%`}</Text>
-        <View className="w-full h-2 rounded-full bg-[#A34A00]/25 overflow-hidden">
+        <Text className="font-sans text-sm text-[#A8A9AD] mb-1">{`Uploading… ${progress}%`}</Text>
+        <View className="w-full h-2 rounded-full bg-[#2A2D33]/25 overflow-hidden">
           <View
-            className="h-2 rounded-full bg-[#A34A00]"
+            className="h-2 rounded-full bg-[#2A2D33]"
             style={{ width: `${Math.min(100, Math.max(0, progress))}%` }}
           />
         </View>
@@ -196,7 +196,7 @@ export default function UploadScreen({ navigation }: any) {
       <TouchableOpacity
         onPress={upload}
         disabled={!canUpload}
-        className={`w-full min-h-[48px] bg-[#A34A00] rounded-xl items-center justify-center px-6 py-3 ${
+        className={`w-full min-h-[48px] bg-[#2A2D33] rounded-xl items-center justify-center px-6 py-3 ${
           canUpload ? '' : 'opacity-50'
         }`}
       >
@@ -226,7 +226,7 @@ export default function UploadScreen({ navigation }: any) {
               <View className="w-[40%] items-center">
                 <TouchableOpacity
                   onPress={goBack}
-                  className="min-h-[48px] bg-[#A34A00] rounded-xl items-center justify-center px-10 py-3"
+                  className="min-h-[48px] bg-[#2A2D33] rounded-xl items-center justify-center px-10 py-3"
                 >
                   <Text className="font-sans font-bold text-xl text-white">Back</Text>
                 </TouchableOpacity>
@@ -249,9 +249,9 @@ export default function UploadScreen({ navigation }: any) {
             <TouchableOpacity
               onPress={goBack}
               accessibilityLabel="Go back"
-              className="w-11 h-11 rounded-full bg-[#A34A00]/25 items-center justify-center"
+              className="w-11 h-11 rounded-full bg-[#2A2D33]/25 items-center justify-center"
             >
-              <Text className="font-sans font-bold text-xl text-black">‹</Text>
+              <Text className="font-sans font-bold text-xl text-primary">‹</Text>
             </TouchableOpacity>
           </View>
           {title}

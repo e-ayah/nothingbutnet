@@ -23,16 +23,16 @@ export default function ProgressChart({ label, values, low, high, width = 320, h
     <View className="w-full">
       <View className="flex-row justify-between items-start mb-1">
         <View>
-          <Text className="font-bold text-base text-black" style={{ fontFamily: 'Inter' }}>
+          <Text className="font-bold text-base text-primary" style={{ fontFamily: 'Inter' }}>
             {label}
           </Text>
-          <Text className="text-[14px] text-[#1F7A4D]" style={{ fontFamily: 'Inter' }}>
+          <Text className="text-[14px] text-[#5FD68A]" style={{ fontFamily: 'Inter' }}>
             Target {low}–{high}°
           </Text>
         </View>
         
         {latestValue !== null && (
-          <Text className="text-[19px] font-extrabold text-black" style={{ fontFamily: 'Inter' }}>
+          <Text className="text-[19px] font-extrabold text-primary" style={{ fontFamily: 'Inter' }}>
             {latestValue.toFixed(1)}°
           </Text>
         )}
@@ -45,14 +45,14 @@ export default function ProgressChart({ label, values, low, high, width = 320, h
             y={y(high)} 
             width={width} 
             height={y(low) - y(high)} 
-            fill="#E8F3EC" 
+            fill="#142019" 
           />
           
           {pts.length > 0 && (
             <Polyline 
               points={pts.map((p) => `${x(p.i)},${y(p.v)}`).join(' ')}
               fill="none" 
-              stroke="#A34A00" 
+              stroke="#E8E8EA" 
               strokeWidth={3} 
             />
           )}
@@ -63,7 +63,7 @@ export default function ProgressChart({ label, values, low, high, width = 320, h
               cx={x(p.i)} 
               cy={y(p.v)} 
               r={4} 
-              fill="#A34A00" 
+              fill="#E8E8EA" 
             />
           ))}
         </Svg>

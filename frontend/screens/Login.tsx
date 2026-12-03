@@ -53,13 +53,13 @@ export default function LoginScreen() {
       <TextField label="Password" value={password} onChangeText={setPassword}
         secure error={passwordError} />
 
-      {formError ? <Text className="text-red-600 mb-2">{formError}</Text> : null}
+      {formError ? <Text className="text-red-400 mb-2">{formError}</Text> : null}
 
       <Button title="Log in" onPress={handleSubmit}
         loading={loading} disabled={loading} />
 
       <Pressable onPress={() => navigation.navigate("Signup")} className="mt-4">
-        <Text className="text-center">
+        <Text className="text-center text-accent">
           No account? <Text className="text-primary font-semibold">Sign up</Text>
         </Text>
       </Pressable>

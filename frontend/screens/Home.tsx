@@ -29,7 +29,7 @@ function BrownButton({
   return (
     <TouchableOpacity
       onPress={onPress}
-      className={`min-h-[56px] bg-[#A34A00] rounded-xl items-center justify-center px-4 py-3 ${
+      className={`min-h-[56px] bg-[#2A2D33] rounded-xl items-center justify-center px-4 py-3 ${
         big ? "w-full min-h-[64px]" : ""
       } ${className}`}
     >
@@ -98,7 +98,7 @@ export default function HomeScreen({ navigation }: any) {
   const latestScore = latest?.overall_score;  // SessionSummary calls it overall_score (not score)
 
   return (
-    <View className="flex-1 bg-[#FFD3AF]">
+    <View className="flex-1 bg-[#0E0F12]">
       <ScrollView
         contentContainerStyle={{
           flexGrow: 1,
@@ -109,7 +109,7 @@ export default function HomeScreen({ navigation }: any) {
         }}
       >
         <View className="w-full max-w-[460px] items-center">
-          <Text className="font-sans font-bold text-[36px] text-black text-center mb-8">
+          <Text className="font-sans font-bold text-[36px] text-primary text-center mb-8">
             {greeting}
           </Text>
 

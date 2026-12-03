@@ -1,7 +1,13 @@
 import "./global.css";
 
 import { useEffect, useState } from "react";
-import { NavigationContainer } from "@react-navigation/native";
+import { NavigationContainer, DarkTheme } from "@react-navigation/native";
+
+// Chrome theme for the navigation header and screen background (visual only).
+const chromeNavTheme = {
+  ...DarkTheme,
+  colors: { ...DarkTheme.colors, background: "#0E0F12", card: "#0E0F12", border: "#23262D", text: "#F5F5F7", primary: "#E8E8EA" },
+};
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import HomeScreen from "./screens/Home";
@@ -45,7 +51,7 @@ export default function App() {
   if (!ready || onboarded === null) return null;
 
   return (
-    <NavigationContainer>
+    <NavigationContainer theme={chromeNavTheme}>
       <Stack.Navigator>
         {token == null ? (
           <>

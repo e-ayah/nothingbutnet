@@ -24,14 +24,14 @@ import AngleCard from "../components/AngleCard";
 import EmptyState from "../components/EmptyState";
 
 const COLORS = {
-  background: "#FFF8F0",
-  primary: "#B93815",
-  text: "#2D201B",
-  secondary: "#6F5D55",
-  green: "#1F7A4D",
-  orange: "#B45309",
-  white: "#FFFFFF",
-  border: "#DCCFC7",
+  background: "#0E0F12",
+  primary: "#E8E8EA",
+  text: "#F5F5F7",
+  secondary: "#A8A9AD",
+  green: "#5FD68A",
+  orange: "#F2B05E",
+  white: "#1A1C21",
+  border: "#3A3D45",
 };
 
 const ANGLES = [
@@ -159,7 +159,7 @@ function ShotColumn({
               aspectRatio: 16 / 9,
               justifyContent: "center",
               alignItems: "center",
-              backgroundColor: "#EDE5DD",
+              backgroundColor: "#0E0F12",
             }}
           >
             <Text style={{ color: COLORS.secondary }}>

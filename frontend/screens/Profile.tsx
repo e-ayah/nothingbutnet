@@ -10,8 +10,8 @@ const FEEDBACK_FORM_URL = 'https://forms.gle/d76Ve3R4DwmqWG4Q6';
 
 // colors from docs/design/profile.md
 const C = {
-  darkRust: '#8A4416', rust: '#A0521D', lightOrange: '#E0914F',
-  orange: '#CC6600', peach: '#F6D9BC', navy: '#1A1A2E', light: '#F8F8FF',
+  darkRust: '#2A2D33', rust: '#2A2D33', lightOrange: '#A8A9AD',
+  orange: '#E8E8EA', peach: '#0E0F12', navy: '#1A1C21', light: '#F5F5F7', wave: '#3A3D45',
 };
 const BOLD = 'Inter_700Bold';
 const REG = 'Inter_400Regular';
@@ -46,7 +46,7 @@ export default function ProfileScreen() {
       </Svg>
       {/* bottom waves */}
       <Svg width="100%" height={220} viewBox="0 0 393 220" preserveAspectRatio="none" style={{ position: 'absolute', bottom: 0 }}>
-        <Path d="M0 20C80 -20 140 60 200 20C260 -20 320 60 393 20V220H0Z" fill={C.lightOrange} />
+        <Path d="M0 20C80 -20 140 60 200 20C260 -20 320 60 393 20V220H0Z" fill={C.wave} />
         <Path d="M0 80C80 40 140 120 200 80C260 40 320 120 393 80V220H0Z" fill={C.rust} />
         <Path d="M0 140C80 100 140 180 200 140C260 100 320 180 393 140V220H0Z" fill={C.darkRust} />
       </Svg>

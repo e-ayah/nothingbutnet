@@ -23,14 +23,15 @@ import SessionCard from "../components/SessionCard";
 
 
 const COLORS = {
-  peach: "#FFD3AF",
-  orange: "#A34A00",
-  brown: "#573317",
-  card: "#E2B486",
-  cream: "#FFF0DF",
-  skeleton: "#E8AE7E",
+  peach: "#0E0F12",      // chrome theme: page background
+  orange: "#2A2D33",     // button metal
+  line: "#E8E8EA",       // chart line + dots
+  brown: "#A8A9AD",
+  card: "#1A1C21",
+  cream: "#23262D",
+  skeleton: "#23262D",
   white: "#FFFFFF",
-  black: "#000000",
+  black: "#F5F5F7",      // main text (silver)
 };
 
 function ScoreSummary({ sessions }: { sessions: SessionSummary[] }) {
@@ -91,7 +92,7 @@ function ScoreSummary({ sessions }: { sessions: SessionSummary[] }) {
                 x2={chartWidth - padding}
                 y1={padding + line * 24}
                 y2={padding + line * 24}
-                stroke="#E8D8C7"
+                stroke="#3A3D45"
                 strokeWidth={1}
               />
             ))}
@@ -100,7 +101,7 @@ function ScoreSummary({ sessions }: { sessions: SessionSummary[] }) {
               <Polyline
                 points={chartPoints}
                 fill="none"
-                stroke={COLORS.orange}
+                stroke={COLORS.line}
                 strokeWidth={2}
               />
             )}
@@ -125,7 +126,7 @@ function ScoreSummary({ sessions }: { sessions: SessionSummary[] }) {
                   cx={x}
                   cy={y}
                   r={3}
-                  fill={COLORS.orange}
+                  fill={COLORS.line}
                 />
               );
             })}
@@ -323,7 +324,7 @@ const styles = StyleSheet.create({
   chartContainer: {
     width: "100%",
     maxWidth: 320,
-    backgroundColor: "#F9EBDD",
+    backgroundColor: "#0E0F12",
     borderRadius: 8,
     padding: 8,
   },

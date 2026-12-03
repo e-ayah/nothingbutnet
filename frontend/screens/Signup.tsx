@@ -74,13 +74,13 @@ export default function SignupScreen() {
       <TextField label="Confirm Password" value={confirmPassword} onChangeText={setConfirmPassword}
         secure error={confirmError} />
 
-      {formError ? <Text className="text-red-600 mb-2">{formError}</Text> : null}
+      {formError ? <Text className="text-red-400 mb-2">{formError}</Text> : null}
 
       <Button title="Sign up" onPress={handleSubmit}
         loading={loading} disabled={loading} />
 
       <Pressable onPress={() => navigation.navigate("Login")} className="mt-4">
-        <Text className="text-center">
+        <Text className="text-center text-accent">
           Already have an account? <Text className="text-primary font-semibold">Log in</Text>
         </Text>
       </Pressable>

@@ -1,9 +1,9 @@
 import React from 'react';
 import { ActivityIndicator, Pressable, Text } from 'react-native';
 
-// keep in sync with `primary` in tailwind.config.js (spinner color can't use className)
-const PRIMARY_COLOR = '#1a1a2e';
-const WHITE = '#FFFFFF';
+// keep in sync with tailwind.config.js (spinner color can't use className)
+const PRIMARY_COLOR = '#F5F5F7';  // silver spinner on the dark secondary button
+const WHITE = '#0E0F12';          // charcoal spinner on the silver primary button
 
 type ButtonProps = {
   title: string;
@@ -29,7 +29,7 @@ export default function Button({
       disabled={isInactive}
       className={[
         'min-h-[44px] px-5 rounded-card items-center justify-center border active:opacity-80',
-        isPrimary ? 'bg-primary border-primary' : 'bg-white border-primary',
+        isPrimary ? 'bg-primary border-primary' : 'bg-surface border-primary',
         isInactive ? 'opacity-50' : '',
       ].join(' ')}
     >
@@ -37,7 +37,7 @@ export default function Button({
         <ActivityIndicator color={isPrimary ? WHITE : PRIMARY_COLOR} />
       ) : (
         <Text
-          className={isPrimary ? 'text-white font-bold' : 'text-primary font-bold'}
+          className={isPrimary ? 'text-background font-bold' : 'text-primary font-bold'}
         >
           {title}
         </Text>

@@ -11,7 +11,7 @@ export default function LeaderboardRow({ row }: Props) {
 
   const containerClass = row.is_me
     ? 'flex-row items-center rounded-card border border-success bg-success/10 px-4 py-3 mb-2'
-    : 'flex-row items-center rounded-card border border-accent/20 bg-white px-4 py-3 mb-2';
+    : 'flex-row items-center rounded-card border border-accent/20 bg-surface px-4 py-3 mb-2';
 
   return (
     <View className={containerClass}>

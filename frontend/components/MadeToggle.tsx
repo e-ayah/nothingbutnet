@@ -12,15 +12,15 @@ export default function MadeToggle({ value, onChange }: Props) {
         onPress={() => onChange(true)}
         className={
           value === true
-            ? 'bg-[#A34A00] px-6 py-3 rounded-xl'
-            : 'bg-white border border-[#A34A00] px-6 py-3 rounded-xl'
+            ? 'bg-[#2A2D33] px-6 py-3 rounded-xl'
+            : 'bg-surface border border-[#3A3D45] px-6 py-3 rounded-xl'
         }
       >
         <Text
           className={
             value === true
               ? 'text-white text-base font-sans font-bold'
-              : 'text-[#A34A00] text-base font-sans font-bold'
+              : 'text-[#E8E8EA] text-base font-sans font-bold'
           }
         >
           ✓ Made
@@ -31,15 +31,15 @@ export default function MadeToggle({ value, onChange }: Props) {
         onPress={() => onChange(false)}
         className={
           value === false
-            ? 'bg-[#A34A00] px-6 py-3 rounded-xl'
-            : 'bg-white border border-[#A34A00] px-6 py-3 rounded-xl'
+            ? 'bg-[#2A2D33] px-6 py-3 rounded-xl'
+            : 'bg-surface border border-[#3A3D45] px-6 py-3 rounded-xl'
         }
       >
         <Text
           className={
             value === false
               ? 'text-white text-base font-sans font-bold'
-              : 'text-[#A34A00] text-base font-sans font-bold'
+              : 'text-[#E8E8EA] text-base font-sans font-bold'
           }
         >
           ✗ Missed

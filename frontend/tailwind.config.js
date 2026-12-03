@@ -9,16 +9,26 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#1a1a2e",
-        accent: "#4a4a8a",
-        success: "#2d8a2d",
-        warning: "#cc6600",
-        background: "#f8f8ff",
-        white: "#ffffff"
+        // Chrome theme (feature/chrome-demo)
+        primary: "#F5F5F7",     // silver: main text, primary button
+        accent: "#A8A9AD",      // steel: secondary text
+        success: "#5FD68A",
+        warning: "#F2B05E",
+        background: "#0E0F12",  // charcoal page background
+        surface: "#1A1C21",     // cards and panels
+        white: "#ffffff",
+        chrome: {
+          light: "#F5F5F7",     // gradient start
+          mid: "#A8A9AD",       // gradient middle
+          sheen: "#E8E8EA",     // gradient end / highlights
+          metal: "#2A2D33",     // dark brushed metal
+          border: "#3A3D45",
+        },
       },
       fontFamily: {
-        sans: ['Inter_400Regular'],
-        bold: ['Inter_700Bold'],
+        // Inter if loaded, otherwise the system sans-serif (on web the default was a serif font)
+        sans: ['Inter_400Regular', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        bold: ['Inter_700Bold', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
       },
       borderRadius: { card: '16px' },
     },
