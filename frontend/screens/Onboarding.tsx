@@ -76,7 +76,7 @@ export default function OnboardingScreen({ navigation, onComplete }: Props) {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#0E0F12]">
+    <SafeAreaView className="flex-1 bg-transparent">
       <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" className="absolute inset-0 overflow-hidden">
         {index === 0 && !desktop ? (
           layers.map((color, layer) => (

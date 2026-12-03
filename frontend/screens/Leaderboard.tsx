@@ -83,7 +83,7 @@ export default function Leaderboard() {
   }
 
   return (
-    <View className="flex-1 bg-background px-4 pt-12">
+    <View className="flex-1 bg-transparent px-4 pt-12">
       <Text className="text-3xl font-bold text-primary">Leaderboard</Text>
       <Text className="mb-4 text-xs text-accent">Makes are self-reported</Text>
 

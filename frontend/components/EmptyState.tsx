@@ -11,7 +11,7 @@ type EmptyStateProps = {
 
 export default function EmptyState({ title, message, actionLabel, onAction }: EmptyStateProps) {
   return (
-    <View className="flex-1 items-center justify-center bg-background px-6">
+    <View className="flex-1 items-center justify-center bg-transparent px-6">
       <Text className="text-xl font-semibold text-primary text-center">{title}</Text>
       <Text className="mt-2 text-base text-accent text-center">{message}</Text>
       {actionLabel && onAction ? (

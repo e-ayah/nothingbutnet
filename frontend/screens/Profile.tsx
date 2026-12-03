@@ -11,7 +11,7 @@ const FEEDBACK_FORM_URL = 'https://forms.gle/d76Ve3R4DwmqWG4Q6';
 // colors from docs/design/profile.md
 const C = {
   darkRust: '#2A2D33', rust: '#2A2D33', lightOrange: '#A8A9AD',
-  orange: '#E8E8EA', peach: '#0E0F12', navy: '#1A1C21', light: '#F5F5F7', wave: '#3A3D45',
+  orange: '#E8E8EA', peach: 'transparent', navy: '#1A1C21', light: '#F5F5F7', wave: '#3A3D45',
 };
 const BOLD = 'SpaceGrotesk_700Bold';
 const REG = 'SpaceGrotesk_400Regular';

@@ -23,7 +23,7 @@ import SessionCard from "../components/SessionCard";
 
 
 const COLORS = {
-  peach: "#0E0F12",      // chrome theme: page background
+  peach: "transparent",  // chrome theme: page shows ChromeBackground
   orange: "#2A2D33",     // button metal
   line: "#E8E8EA",       // chart line + dots
   brown: "#A8A9AD",

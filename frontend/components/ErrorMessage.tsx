@@ -13,7 +13,7 @@ export default function ErrorMessage({ message, error, onRetry }: ErrorMessagePr
   const text = message ?? (error ? friendlyError(error) : 'Something went wrong. Try again.');
 
   return (
-    <View className="flex-1 items-center justify-center bg-background px-6">
+    <View className="flex-1 items-center justify-center bg-transparent px-6">
       <Text className="text-3xl text-warning mb-2">⚠</Text>
       <Text className="text-base text-primary text-center">{text}</Text>
       {onRetry ? (

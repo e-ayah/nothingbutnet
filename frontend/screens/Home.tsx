@@ -98,7 +98,7 @@ export default function HomeScreen({ navigation }: any) {
   const latestScore = latest?.overall_score;  // SessionSummary calls it overall_score (not score)
 
   return (
-    <View className="flex-1 bg-[#0E0F12]">
+    <View className="flex-1 bg-transparent">
       <ScrollView
         contentContainerStyle={{
           flexGrow: 1,

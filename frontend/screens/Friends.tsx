@@ -126,7 +126,7 @@ export default function FriendsScreen() {
         <ErrorMessage message={loadError} onRetry={() => { setLoading(true); void load(); }} />
       ) : (
         <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, paddingBottom: 32 }}>
-          <View className="w-full max-w-3xl self-center gap-6 rounded-card bg-[#0E0F12] p-5 sm:p-8">
+          <View className="w-full max-w-3xl self-center gap-6 rounded-card bg-transparent p-5 sm:p-8">
             <View className="gap-2">
               <Text accessibilityRole="header" className="font-bold text-3xl text-[#F5F5F7]">Friends</Text>
               <Text className="font-sans text-base text-[#A8A9AD]">Build your basketball circle.</Text>

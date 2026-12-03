@@ -9,10 +9,12 @@ import { NavigationContainer, DarkTheme } from "@react-navigation/native";
 // Chrome theme for the navigation header and screen background (visual only).
 const chromeNavTheme = {
   ...DarkTheme,
-  colors: { ...DarkTheme.colors, background: "#0E0F12", card: "#0E0F12", border: "#23262D", text: "#F5F5F7", primary: "#E8E8EA" },
+  colors: { ...DarkTheme.colors, background: "transparent", card: "rgba(14,15,18,0.55)", border: "#23262D", text: "#F5F5F7", primary: "#E8E8EA" },
 };
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { View } from "react-native";
+import ChromeBackground from "./components/ChromeBackground";
 import HomeScreen from "./screens/Home";
 import AppButton from "./components/Button";
 import { useStore } from "./store/useStore";
@@ -62,6 +64,8 @@ export default function App() {
   if (!ready || onboarded === null || !(fontsLoaded || fontError || fontWaitOver)) return null;
 
   return (
+    <View style={{ flex: 1, backgroundColor: "#0E0F12" }}>
+    <ChromeBackground />
     <NavigationContainer theme={chromeNavTheme}>
       <Stack.Navigator>
         {token == null ? (
@@ -95,5 +99,6 @@ export default function App() {
         )}
       </Stack.Navigator>
     </NavigationContainer>
+    </View>
   );
 }

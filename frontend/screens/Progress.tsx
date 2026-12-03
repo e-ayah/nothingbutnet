@@ -52,7 +52,7 @@ export default function ProgressScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 justify-center items-center bg-[#0E0F12]">
+      <View className="flex-1 justify-center items-center bg-transparent">
         <LoadingSpinner />
       </View>
     );
@@ -60,7 +60,7 @@ export default function ProgressScreen() {
 
   if (error) {
     return (
-      <View className="flex-1 justify-center items-center bg-[#0E0F12] p-4">
+      <View className="flex-1 justify-center items-center bg-transparent p-4">
         <ErrorMessage message={error} onRetry={fetchProgressData} />
       </View>
     );
@@ -68,7 +68,7 @@ export default function ProgressScreen() {
 
   if (!progress || !progress.sessions || progress.sessions.length < 2) {
     return (
-      <ScrollView className="flex-1 bg-[#0E0F12]" contentContainerStyle={{ flexGrow: 1 }}>
+      <ScrollView className="flex-1 bg-transparent" contentContainerStyle={{ flexGrow: 1 }}>
         <View className="w-full max-w-[480px] mx-auto px-6 flex-1 justify-between pt-16 pb-12">
 
           <View className="mb-8">
@@ -94,7 +94,7 @@ export default function ProgressScreen() {
   }
 
   return (
-    <ScrollView className="flex-1 bg-[#0E0F12] p-4">
+    <ScrollView className="flex-1 bg-transparent p-4">
       <View className="w-full max-w-6xl mx-auto my-4">
         <Text className="text-[19px] font-bold tracking-widest text-[#E8E8EA] uppercase mb-1" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>
           NOTHINGBUTNET

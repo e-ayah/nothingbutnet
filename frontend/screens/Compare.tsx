@@ -25,7 +25,7 @@ import EmptyState from "../components/EmptyState";
 import { RANGES } from "../constants/ranges";
 
 const COLORS = {
-  background: "#0E0F12",
+  background: "transparent",
   primary: "#E8E8EA",
   text: "#F5F5F7",
   secondary: "#A8A9AD",

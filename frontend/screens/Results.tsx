@@ -95,7 +95,7 @@ export default function ResultsScreen({ route }: { route: any }) {
 
   if (session.status === 'failed') {
     return (
-      <View className="flex-1 items-center justify-center p-6 bg-[#0E0F12]">
+      <View className="flex-1 items-center justify-center p-6 bg-transparent">
         <Text className="text-xl font-bold text-primary mb-2">Analysis failed</Text>
         <ErrorMessage message={session.error ?? "We couldn't find a player — film from the side."} />
         {/* filming tip, wording from docs/design/states.md */}
@@ -109,7 +109,7 @@ export default function ResultsScreen({ route }: { route: any }) {
   const videoUri = session.annotated_video_url || session.video_url || '';
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: '#0E0F12' }} contentContainerStyle={{ paddingBottom: 40, alignItems: 'center' }}>
+    <ScrollView style={{ flex: 1, backgroundColor: 'transparent' }} contentContainerStyle={{ paddingBottom: 40, alignItems: 'center' }}>
       <View className="flex-1 w-full items-center justify-start px-8 py-10">
         <Text className="text-[42px] font-bold font-sans text-primary mt-8 mb-6 text-center">Results</Text>
         <View className={isMobile ? "w-full px-6 justify-between items-stretch flex-col space-y-5" : "w-full px-6 justify-between items-stretch flex-row max-w-[1000px]"}>

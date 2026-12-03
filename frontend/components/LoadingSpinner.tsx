@@ -7,7 +7,7 @@ type LoadingSpinnerProps = {
 
 export default function LoadingSpinner({ message }: LoadingSpinnerProps) {
   return (
-    <View className="flex-1 items-center justify-center bg-background">
+    <View className="flex-1 items-center justify-center bg-transparent">
       <ActivityIndicator size="large" color="#E8E8EA" />
       {message ? (
         <Text className="mt-3 text-base text-primary text-center">{message}</Text>
