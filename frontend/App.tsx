@@ -1,6 +1,9 @@
 import "./global.css";
 
 import { useEffect, useState } from "react";
+import { Platform } from "react-native";
+import { useFonts, Michroma_400Regular } from "@expo-google-fonts/michroma";
+import { SpaceGrotesk_400Regular, SpaceGrotesk_500Medium, SpaceGrotesk_700Bold } from "@expo-google-fonts/space-grotesk";
 import { NavigationContainer, DarkTheme } from "@react-navigation/native";
 
 // Chrome theme for the navigation header and screen background (visual only).
@@ -37,6 +40,14 @@ export default function App() {
     setReady(useStore.persist.hasHydrated());
     return unsubscribe;
   }, []);
+  // Fonts load once here. Web never waits (system sans-serif until they arrive);
+  // phones wait at most 1.5 s, inside the existing "loading saved login" pause.
+  const [fontsLoaded, fontError] = useFonts({ Michroma_400Regular, SpaceGrotesk_400Regular, SpaceGrotesk_500Medium, SpaceGrotesk_700Bold });
+  const [fontWaitOver, setFontWaitOver] = useState(Platform.OS === "web");
+  useEffect(() => {
+    const t = setTimeout(() => setFontWaitOver(true), 1500);
+    return () => clearTimeout(t);
+  }, []);
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
   useEffect(() => {
     let active = true;
@@ -48,7 +59,7 @@ export default function App() {
   const token = useStore((s) => s.token);
   const logout = useStore((s) => s.logout);
 
-  if (!ready || onboarded === null) return null;
+  if (!ready || onboarded === null || !(fontsLoaded || fontError || fontWaitOver)) return null;
 
   return (
     <NavigationContainer theme={chromeNavTheme}>

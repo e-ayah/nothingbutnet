@@ -21,7 +21,7 @@ const slides = [
 ];
 
 function Text({ style, ...props }: TextProps) {
-  return <NativeText {...props} style={[{ fontFamily: Platform.OS === "web" ? "Inter, Arial, sans-serif" : Platform.OS === "ios" ? "System" : "sans-serif" }, style]} />;
+  return <NativeText {...props} style={[{ fontFamily: Platform.OS === "web" ? "SpaceGrotesk_400Regular, system-ui, Arial, sans-serif" : "SpaceGrotesk_400Regular" }, style]} />;
 }
 
 const orange = "#E8E8EA"; // active dot (chrome theme)

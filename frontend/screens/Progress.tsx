@@ -72,10 +72,10 @@ export default function ProgressScreen() {
         <View className="w-full max-w-[480px] mx-auto px-6 flex-1 justify-between pt-16 pb-12">
 
           <View className="mb-8">
-            <Text className="text-[19px] font-bold tracking-widest text-[#E8E8EA] uppercase mb-1" style={{ fontFamily: 'Inter' }}>
+            <Text className="text-[19px] font-bold tracking-widest text-[#E8E8EA] uppercase mb-1" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>
               NOTHINGBUTNET
             </Text>
-            <Text className="text-[33px] font-extrabold text-primary" style={{ fontFamily: 'Inter' }}>
+            <Text className="text-[24px] text-primary" style={{ fontFamily: 'Michroma_400Regular' }}>
               Your progress
             </Text>
           </View>
@@ -96,16 +96,16 @@ export default function ProgressScreen() {
   return (
     <ScrollView className="flex-1 bg-[#0E0F12] p-4">
       <View className="w-full max-w-6xl mx-auto my-4">
-        <Text className="text-[19px] font-bold tracking-widest text-[#E8E8EA] uppercase mb-1" style={{ fontFamily: 'Inter' }}>
+        <Text className="text-[19px] font-bold tracking-widest text-[#E8E8EA] uppercase mb-1" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>
           NOTHINGBUTNET
         </Text>
-        <Text className="text-[33px] font-bold mb-4 text-[#F5F5F7]" style={{ fontFamily: 'Inter' }}>
+        <Text className="text-[24px] mb-4 text-[#F5F5F7]" style={{ fontFamily: 'Michroma_400Regular' }}>
           Your progress
         </Text>
 
         {progress.improvement_summary ? (
           <View className="mb-6 p-4 bg-[#142019] rounded-[12px]">
-            <Text className="text-[19px] font-bold text-[#5FD68A]" style={{ fontFamily: 'Inter' }}>
+            <Text className="text-[19px] font-bold text-[#5FD68A]" style={{ fontFamily: 'SpaceGrotesk_700Bold' }}>
               {progress.improvement_summary}
             </Text>
           </View>

@@ -23,17 +23,17 @@ export default function ProgressChart({ label, values, low, high, width = 320, h
     <View className="w-full">
       <View className="flex-row justify-between items-start mb-1">
         <View>
-          <Text className="font-bold text-base text-primary" style={{ fontFamily: 'Inter' }}>
+          <Text className="font-bold text-base text-primary" style={{ fontFamily: 'SpaceGrotesk_500Medium' }}>
             {label}
           </Text>
-          <Text className="text-[14px] text-[#5FD68A]" style={{ fontFamily: 'Inter' }}>
+          <Text className="text-[14px] text-[#5FD68A]" style={{ fontFamily: 'SpaceGrotesk_500Medium' }}>
             Target {low}–{high}°
           </Text>
         </View>
         
         {latestValue !== null && (
-          <Text className="text-[19px] font-extrabold text-primary" style={{ fontFamily: 'Inter' }}>
-            {latestValue.toFixed(1)}°
+          <Text className="text-[17px] text-primary" style={{ fontFamily: 'Michroma_400Regular' }}>
+            {latestValue.toFixed(1)}<Text style={{ fontFamily: 'SpaceGrotesk_500Medium' }}>°</Text>
           </Text>
         )}
       </View>

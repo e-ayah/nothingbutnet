@@ -22,7 +22,7 @@ export default function AngleCard({name, value, min, max, status}: AngleCardProp
     const measured = value !== null;
     return (<View className={`${STATUS_BG[status]} max-w-[360px] p-4 mb-4 rounded-[15px]`}>
         <Text className="text-accent text-center font-semibold text-[23px]">{name}</Text>
-        <Text className={`${STATUS_TEXT[status]} text-center font-bold text-[40px]`}>{measured ? `${value}°` : "—"}</Text>
+        <Text className={`${STATUS_TEXT[status]} text-center font-display text-[28px] my-1`}>{measured ? <>{value}<Text className="font-sans">°</Text></> : "—"}</Text>
         {measured ? (<Text className="text-accent text-center text-[19px]">{`Optimal ${min}–${max}°`}</Text>) : (<Text className="text-accent text-center text-[19px]">Couldn't measure</Text>)}
     </View>
   );

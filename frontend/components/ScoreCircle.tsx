@@ -13,7 +13,7 @@ export default function ScoreCircle({ score, size = 140 }: { score: number | nul
         <Circle cx={size / 2} cy={size / 2} r={r} stroke={color} strokeWidth={stroke} fill="none"
                 strokeDasharray={`${filled} ${c}`} strokeLinecap="round" />
       </Svg>
-      <Text className="text-3xl font-bold text-primary">{score ?? '—'}</Text>
+      <Text className="text-2xl font-display text-primary">{score ?? '—'}</Text>
     </View>
  );
 }

@@ -25,7 +25,7 @@ export default function LeaderboardRow({ row }: Props) {
         </Text>
       </View>
 
-      <Text className="text-2xl font-bold text-primary">{Math.round(row.make_pct)}%</Text>
+      <Text className="text-xl font-display text-primary">{Math.round(row.make_pct)}<Text className="font-sans">%</Text></Text>
     </View>
   );
 }

@@ -13,8 +13,9 @@ const C = {
   darkRust: '#2A2D33', rust: '#2A2D33', lightOrange: '#A8A9AD',
   orange: '#E8E8EA', peach: '#0E0F12', navy: '#1A1C21', light: '#F5F5F7', wave: '#3A3D45',
 };
-const BOLD = 'Inter_700Bold';
-const REG = 'Inter_400Regular';
+const BOLD = 'SpaceGrotesk_700Bold';
+const REG = 'SpaceGrotesk_400Regular';
+const DISPLAY = 'Michroma_400Regular';  // headings and numbers only
 
 export default function ProfileScreen() {
   const token = useStore((s) => s.token);
@@ -57,7 +58,7 @@ export default function ProfileScreen() {
           <Text style={{ fontFamily: BOLD, fontSize: 20, color: C.lightOrange }}>{initials}</Text>
         </View>
         <Text style={{ fontFamily: BOLD, fontSize: 14, letterSpacing: 2, color: C.lightOrange, marginTop: 16 }}>PROFILE</Text>
-        <Text style={{ fontFamily: BOLD, fontSize: 45, lineHeight: 48, color: C.light }} numberOfLines={2}>{me?.name ?? '—'}</Text>
+        <Text style={{ fontFamily: DISPLAY, fontSize: 28, lineHeight: 36, color: C.light }} numberOfLines={2}>{me?.name ?? '—'}</Text>
         <Text style={{ fontFamily: REG, fontSize: 16, color: C.lightOrange }}>{me?.email ?? ''}</Text>
         <Text style={{ fontFamily: REG, fontSize: 14, color: C.lightOrange, marginTop: 6 }}>
           Username: {me?.username ?? '—'}
@@ -67,7 +68,7 @@ export default function ProfileScreen() {
         <View style={{ marginTop: 56, backgroundColor: C.navy, borderRadius: 24, padding: 24, flexDirection: 'row', alignItems: 'center' }}>
           <View style={{ flex: 1 }}>
             <Text style={{ fontFamily: BOLD, fontSize: 14, letterSpacing: 2, color: C.lightOrange }}>SHOTS ANALYZED</Text>
-            <Text style={{ fontFamily: BOLD, fontSize: 64, color: C.light }}>{count ?? '—'}</Text>
+            <Text style={{ fontFamily: DISPLAY, fontSize: 52, color: C.light }}>{count ?? '—'}</Text>
           </View>
           {/* basketball icon */}
           <Svg width={68} height={68} viewBox="0 0 68 68">

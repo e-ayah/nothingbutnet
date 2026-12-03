@@ -26,9 +26,10 @@ module.exports = {
         },
       },
       fontFamily: {
-        // Inter if loaded, otherwise the system sans-serif (on web the default was a serif font)
-        sans: ['Inter_400Regular', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        bold: ['Inter_700Bold', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        // Y2K chrome pair, loaded once in App.tsx; system sans-serif until they load.
+        sans: ['SpaceGrotesk_400Regular', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],      // body text
+        bold: ['SpaceGrotesk_700Bold', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        display: ['Michroma_400Regular', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],       // headings, numbers, the score only
       },
       borderRadius: { card: '16px' },
     },
